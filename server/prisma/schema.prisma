@@ -1,0 +1,138 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Company {
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now()) @map("created_at")
+  users     User[]
+  groups    Group[]
+  roles     Role[]
+  projects  Project[]
+
+  @@map("companies")
+}
+
+model Project {
+  id            Int      @id @default(autoincrement())
+  name          String
+  description   String?  @default("")
+  type          String   @default("empty") // empty, git, wide, local
+  gitUrl        String?  @map("git_url")
+  localPath     String?  @map("local_path")
+  status        String   @default("creating") // creating, running, error
+  containerName String?  @map("container_name")
+  volumeName    String?  @map("volume_name")
+  companyId     Int?     @map("company_id")
+  createdById   Int?     @map("created_by_id")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  company       Company? @relation(fields: [companyId], references: [id])
+  creator       User?    @relation("ProjectCreator", fields: [createdById], references: [id])
+  members       ProjectMember[]
+
+  @@map("projects")
+}
+
+model ProjectMember {
+  projectId Int @map("project_id")
+  userId    Int @map("user_id")
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, userId])
+  @@map("project_members")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  displayName  String   @map("display_name")
+  role         String   @default("user")
+  companyId    Int?     @map("company_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+  
+  company      Company? @relation(fields: [companyId], references: [id])
+  groups       GroupMember[]
+  roles        RoleMember[]
+  createdProjects Project[] @relation("ProjectCreator")
+  projectAccess   ProjectMember[]
+
+  @@map("users")
+}
+
+model Group {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?  @default("")
+  companyId   Int?     @map("company_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  company     Company? @relation(fields: [companyId], references: [id])
+  members     GroupMember[]
+  roles       GroupRole[]
+
+  @@map("groups")
+}
+
+model GroupMember {
+  groupId Int  @map("group_id")
+  userId  Int  @map("user_id")
+  group   Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user    User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, userId])
+  @@map("group_members")
+}
+
+model GroupRole {
+  groupId Int  @map("group_id")
+  roleId  Int  @map("role_id")
+  group   Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  role   Role  @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, roleId])
+  @@map("group_roles")
+}
+
+model Role {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?  @default("")
+  permissions String?  @default("")
+  system      Int      @default(0)
+  companyId   Int?     @map("company_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  company     Company? @relation(fields: [companyId], references: [id])
+  members     RoleMember[]
+  groups      GroupRole[]
+
+  @@map("roles")
+}
+
+model RoleMember {
+  roleId Int  @map("role_id")
+  userId Int  @map("user_id")
+  role   Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, userId])
+  @@map("role_members")
+}
+
+model Setting {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@map("settings")
+}

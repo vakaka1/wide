@@ -1,0 +1,35 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wideGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect x="48" y="48" width="416" height="416" rx="96" fill="url(#wideGradient)"/>
+
+  <!-- Stylized W -->
+  <path
+    d="M120 160
+       L170 352
+       L256 220
+       L342 352
+       L392 160"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="34"
+    stroke-linecap="round"
+    stroke-linejoin="round"/>
+
+  <!-- Collaboration nodes -->
+  <circle cx="170" cy="352" r="16" fill="#FFFFFF"/>
+  <circle cx="256" cy="220" r="16" fill="#FFFFFF"/>
+  <circle cx="342" cy="352" r="16" fill="#FFFFFF"/>
+
+  <!-- Connection lines -->
+  <line x1="170" y1="352" x2="256" y2="220"
+        stroke="#FFFFFF" stroke-width="8" opacity="0.35"/>
+  <line x1="256" y1="220" x2="342" y2="352"
+        stroke="#FFFFFF" stroke-width="8" opacity="0.35"/>
+</svg>

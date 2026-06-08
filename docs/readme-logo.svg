@@ -1,0 +1,42 @@
+<svg width="640" height="160" viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">WIDE</title>
+  <desc id="desc">WIDE logo and wordmark</desc>
+  <defs>
+    <linearGradient id="wideGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="24" y="24" width="112" height="112" rx="26" fill="url(#wideGradient)"/>
+
+  <path
+    d="M44 54
+       L58 106
+       L80 70
+       L102 106
+       L116 54"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"/>
+
+  <circle cx="58" cy="106" r="5" fill="#FFFFFF"/>
+  <circle cx="80" cy="70" r="5" fill="#FFFFFF"/>
+  <circle cx="102" cy="106" r="5" fill="#FFFFFF"/>
+
+  <line x1="58" y1="106" x2="80" y2="70" stroke="#FFFFFF" stroke-width="3" opacity="0.35"/>
+  <line x1="80" y1="70" x2="102" y2="106" stroke="#FFFFFF" stroke-width="3" opacity="0.35"/>
+
+  <text
+    x="168"
+    y="101"
+    fill="#4A4458"
+    font-family="Inter, Arial, sans-serif"
+    font-size="64"
+    font-weight="800"
+    letter-spacing="0">
+    WIDE
+  </text>
+</svg>
